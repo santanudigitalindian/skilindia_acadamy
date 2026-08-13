@@ -2,18 +2,21 @@
 import { Link } from "react-router-dom";
 import ABOUT from "../../assates/about.png";
 import Mission from "../../assates/mission.png";
-import Atanu from "../../assates/A.png";
 import Rimi from "../../assates/rimi.jpeg";
 import Soumojit from "../../assates/soumojit.png";
 import Suvosree from "../../assates/suvosree.png";
+import Pic1 from "../../assets/pic1.jpeg";
+import Pic2 from "../../assets/pic2.jpeg";
+import Trainer from "../../assets/tranner.png";
 import AboutImg from "../../assates/education.png";
+
 const team = [
   {
     index: 1,
-    name: "Atanu M.",
-    role: "Center Head",
-    img: Atanu,
-    bio: "Provides strategic leadership and oversees overall operations, driving business growth, organizational excellence, and high-impact GIS & IT solutions across multiple domains.",
+    name: "Indranil B.",
+    role: "Business Development Manager",
+    img: Pic1,
+    bio: "A Business Development Manager identifies opportunities, builds client relationships, drives sales, and develops strategies for business growth.",
   },
   {
     index: 2,
@@ -35,6 +38,20 @@ const team = [
     role: "Training Officer",
     img: Suvosree,
     bio: "Designs and delivers industry-focused training programs, empowering learners with practical skills in GIS, IT, and emerging technologies.",
+  },
+  {
+    index: 5,
+    name: "Smita S.",
+    role: "Operations Manager",
+    img: Pic2,
+    bio: "An Operations Manager oversees daily operations, manages teams, improves processes, and ensures efficient business performance and productivity.",
+  },
+  {
+    index: 6,
+    name: "Pradip G.",
+    role: "IT Engineer",
+    img: Trainer,
+    bio: "An IT Engineer designs, develops, maintains, and troubleshoots computer systems, software, networks, and technology solutions efficiently.",
   },
 ];
 
@@ -159,7 +176,7 @@ export default function About() {
             Our Core Team
           </h2>
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-6 max-w-6xl mx-auto">
             {team.map(({ name, role, bio, img, index }) => (
               <div
                 key={index}
@@ -169,10 +186,10 @@ export default function About() {
                   <img
                     src={img}
                     alt={name}
-                    className="w-60 h-48 object-cover group-hover:scale-110 transition duration-500"
+                    className="w-full h-64 object-cover group-hover:scale-110 transition duration-500"
                   />
                 ) : (
-                  <div className="h-48 flex items-center justify-center bg-blue-500 text-white text-4xl font-bold">
+                  <div className="h-64 flex items-center justify-center bg-blue-500 text-white text-4xl font-bold">
                     {name.charAt(0)}
                   </div>
                 )}
