@@ -72,14 +72,6 @@ export default function About() {
         <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-black/10 to-black/40"></div>
 
         {/* Text directly over image with crisp drop shadows */}
-        <div className="relative z-10 max-w-3xl mx-auto text-center px-4">
-          <h1 className="text-4xl md:text-5xl font-extrabold text-white mb-4 tracking-wide drop-shadow-[0_4px_12px_rgba(0,0,0,0.95)]">
-            About DigitalIndian Skillacademy
-          </h1>
-          <p className="text-white text-lg md:text-xl font-medium max-w-xl mx-auto leading-relaxed drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)]">
-            Empowering careers through industry-focused IT education since 2014.
-          </p>
-        </div>
       </div>
       {/* 🎥 YOUTUBE VIDEO SECTION */}
       <div>
