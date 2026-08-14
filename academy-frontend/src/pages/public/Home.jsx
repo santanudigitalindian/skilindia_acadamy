@@ -17,10 +17,10 @@ import PageLoader from "../../components/ui/PageLoader";
 
 // Slider
 import bannerImg from "../../assates/banner.png";
-import Slider1 from '../../assates/skillacademyslider1.png'
-import Slider2 from '../../assates/skillacademyslider.png'
-import Slider3 from '../../assates/skillacademyslider3.png'
-import Slider4 from '../../assates/skillacademyslider4.png'
+import Slider1 from '../../assates/india skill.jpg'
+import Slider2 from '../../assates/slider3.png'
+import Slider3 from '../../assates/slider5.png'
+import Slider4 from '../../assates/Slider6.png'
 
 
 import Career from "../../assates/Career-Oriented.png";

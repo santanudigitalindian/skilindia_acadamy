@@ -8,7 +8,7 @@ import Suvosree from "../../assates/suvosree.png";
 import Pic1 from "../../assets/pic1.jpeg";
 import Pic2 from "../../assets/pic2.jpeg";
 import Trainer from "../../assets/tranner.png";
-import AboutImg from "../../assates/education.png";
+import AboutImg from "../../assates/about2.png";
 
 const team = [
   {
@@ -59,20 +59,27 @@ export default function About() {
   return (
     <div>
       {/* HERO */}
-      <div className=" text-gray-800 py-12 text-center px-4"
-      
-      style={{
-        backgroundImage: `url(${AboutImg})`,
-        backgroundSize: "cover",
-        backgroundPosition: "center",
-      }}
-        >
-        <h1 className="text-4xl font-bold mb-4">
-          About DigitalIndian Skillacademy
-        </h1>
-        <p className="text-gray-900 max-w-xl mx-auto text-lg">
-          Empowering careers through industry-focused IT education since 2014.
-        </p>
+      <div
+        className="relative text-white min-h-[380px] md:min-h-[480px] py-16 px-4 text-center flex flex-col justify-center items-center overflow-hidden"
+        style={{
+          backgroundImage: `url(${AboutImg})`,
+          backgroundSize: "cover",
+          backgroundPosition: "top center",
+          backgroundRepeat: "no-repeat",
+        }}
+      >
+        {/* Soft light gradient overlay to keep entire image 100% visible */}
+        <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-black/10 to-black/40"></div>
+
+        {/* Text directly over image with crisp drop shadows */}
+        <div className="relative z-10 max-w-3xl mx-auto text-center px-4">
+          <h1 className="text-4xl md:text-5xl font-extrabold text-white mb-4 tracking-wide drop-shadow-[0_4px_12px_rgba(0,0,0,0.95)]">
+            About DigitalIndian Skillacademy
+          </h1>
+          <p className="text-white text-lg md:text-xl font-medium max-w-xl mx-auto leading-relaxed drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)]">
+            Empowering careers through industry-focused IT education since 2014.
+          </p>
+        </div>
       </div>
       {/* 🎥 YOUTUBE VIDEO SECTION */}
       <div>
