@@ -1,15 +1,16 @@
 import { useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
+import { Home, Info, BookOpen, Briefcase, Image, FileText, Phone } from "lucide-react";
 import LOGO from "../../assates/logo.png";
 
 const LINKS = [
-  { to: "/", label: "Home" },
-  { to: "/about", label: "About" },
-  { to: "/courses", label: "Courses" },
-  { to: "/placements", label: "Career" },
-  { to: "/gallery", label: "Gallery" },
-  { to: "/blog", label: "Blog" },
-  { to: "/contact", label: "Contact" },
+  { to: "/", label: "Home", icon: Home },
+  { to: "/about", label: "About", icon: Info },
+  { to: "/courses", label: "Courses", icon: BookOpen },
+  { to: "/placements", label: "Career", icon: Briefcase },
+  { to: "/gallery", label: "Gallery", icon: Image },
+  { to: "/blog", label: "Blog", icon: FileText },
+  { to: "/contact", label: "Contact", icon: Phone },
 ];
 
 export default function Navbar() {
@@ -89,7 +90,7 @@ export default function Navbar() {
                   }`
                 }
               >
-                <LinkIcon size={18} />
+                {LinkIcon && <LinkIcon size={18} />}
                 {l.label}
               </NavLink>
             );
