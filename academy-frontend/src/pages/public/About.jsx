@@ -5,18 +5,18 @@ import Mission from "../../assates/mission.png";
 import Rimi from "../../assates/rimi.jpeg";
 import Soumojit from "../../assates/soumojit.png";
 import Suvosree from "../../assates/suvosree.png";
-import Pic1 from "../../assets/pic1.jpeg";
-import Pic2 from "../../assets/pic2.jpeg";
+import Pic1 from "../../assets/biswajit_b.png";
+import Pic2 from "../../assets/piu.jpeg";
 import Trainer from "../../assets/tranner.png";
 import AboutImg from "../../assates/about2.png";
 
 const team = [
   {
     index: 1,
-    name: "Indranil B.",
-    role: "Business Development Manager",
+    name: "Biswajit B.",
+    role: "Management Director",
     img: Pic1,
-    bio: "A Business Development Manager identifies opportunities, builds client relationships, drives sales, and develops strategies for business growth.",
+    bio: "A Management Director identifies opportunities, builds client relationships, drives sales, and develops strategies for business growth.",
   },
   {
     index: 2,
@@ -41,7 +41,7 @@ const team = [
   },
   {
     index: 5,
-    name: "Smita S.",
+    name: "Piu S.",
     role: "Operations Manager",
     img: Pic2,
     bio: "An Operations Manager oversees daily operations, manages teams, improves processes, and ensures efficient business performance and productivity.",
