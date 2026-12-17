@@ -19,8 +19,8 @@ import PageLoader from "../../components/ui/PageLoader";
 import bannerImg from "../../assates/banner.png";
 import Slider1 from '../../assates/india skill.jpg'
 import Slider2 from '../../assates/slider3.png'
-import Slider3 from '../../assates/slider5.png'
-import Slider4 from '../../assates/slider6.png'
+import Slider3 from '../../assates/tiffinhub_banner.png'
+import Slider4 from '../../assates/bengalcreations.png'
 
 
 import Career from "../../assates/Career-Oriented.png";
@@ -316,7 +316,12 @@ export default function Home() {
   };
 
   const activeSlide = heroSlides[currentSlide];
- if (loading) {
+  const hasOverlayContent = Boolean(
+    activeSlide.title ||
+      activeSlide.highlight ||
+      (activeSlide.primaryBtn && activeSlide.secondaryBtn)
+  );
+  if (loading) {
     return (
       <p className="min-h-screen flex items-center justify-center">
         Loading...
@@ -328,114 +333,118 @@ export default function Home() {
   return (
     <div>
       {/* ── HERO ── */}
-           <section className="relative pt-24 pb-2 md:pb-2 min-h-[520px] flex items-center overflow-hidden">
+      <section className="relative w-full overflow-hidden bg-white">
         <AnimatePresence mode="wait">
-          <motion.div
-            key={activeSlide.id}
-            className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-            style={{
-              backgroundImage: `url(${activeSlide.image})`,
-            }}
-            initial={{ opacity: 0, scale: 1.06 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0, scale: 1.03 }}
-            transition={{ duration: 1.2, ease: "easeInOut" }}
-          />
-        </AnimatePresence>
+          {hasOverlayContent ? (
+            <motion.div
+              key={activeSlide.id}
+              className="relative flex min-h-[420px] md:min-h-[520px] items-center pt-12 pb-16"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.6, ease: "easeInOut" }}
+            >
+              <div
+                className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+                style={{
+                  backgroundImage: `url(${activeSlide.image})`,
+                }}
+              />
+              <div className="absolute inset-0 z-[1] bg-black/35" />
 
-        {/* Overlay */}
-        {/* Overlay */}
-        <div className="absolute inset-0 z-[1] bg-black/30" />
-        <div className="absolute inset-0 z-[1] bg-gradient-to-r " />
+              <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6">
+                <div className="grid items-center gap-14 lg:grid-cols-2">
+                  <motion.div
+                    initial={{ opacity: 0, y: 26 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -20 }}
+                    transition={{ duration: 0.55 }}
+                  >
+                    <h1 className="mb-5 font-display text-4xl md:text-5xl font-bold leading-tight text-white drop-shadow-lg">
+                      {activeSlide.title}
+                      <br />
+                      <span className="text-teal-300">{activeSlide.highlight}</span>
+                    </h1>
+
+                    {activeSlide.primaryBtn && activeSlide.secondaryBtn && (
+                      <div className="flex flex-wrap gap-3">
+                        <Link
+                          to={activeSlide.primaryLink}
+                          className="btn-primary px-7 py-3"
+                        >
+                          {activeSlide.primaryBtn}
+                        </Link>
+
+                        <Link
+                          to={activeSlide.secondaryLink}
+                          className="rounded-xl border border-white/30 bg-white/10 px-7 py-3 text-white transition hover:bg-white/20"
+                        >
+                          {activeSlide.secondaryBtn}
+                        </Link>
+                      </div>
+                    )}
+                  </motion.div>
+
+                  <div className="hidden lg:block" />
+                </div>
+              </div>
+            </motion.div>
+          ) : (
+            <motion.div
+              key={activeSlide.id}
+              className="relative w-full overflow-hidden"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.6, ease: "easeInOut" }}
+            >
+              <div
+                aria-hidden="true"
+                className="absolute inset-0 bg-cover bg-center blur-2xl scale-110 opacity-85"
+                style={{
+                  backgroundImage: `url(${activeSlide.image})`,
+                }}
+              />
+              <img
+                src={activeSlide.image}
+                alt={`Hero banner ${activeSlide.id}`}
+                className="relative z-[1] mx-auto block w-full h-auto max-h-[calc(100vh-4rem)] md:max-h-[calc(100vh-5rem)] object-contain"
+              />
+            </motion.div>
+          )}
+        </AnimatePresence>
 
         {/* Arrows */}
         <button
           onClick={prevSlide}
-          className="absolute left-4 md:left-6 top-1/2 z-20 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/20    transition hover:bg-gray-700"
+          className="absolute left-3 md:left-6 top-1/2 z-20 flex h-9 w-9 md:h-11 md:w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/30 bg-black/35 text-white backdrop-blur-sm transition hover:bg-black/60"
           aria-label="Previous slide"
         >
-          <ChevronLeft className="h-5 w-5 text-slate-100 " />
+          <ChevronLeft className="h-5 w-5" />
         </button>
 
         <button
           onClick={nextSlide}
-          className="absolute right-4 md:right-6 top-1/2 z-20 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/20  transition hover:bg-gray-700"
+          className="absolute right-3 md:right-6 top-1/2 z-20 flex h-9 w-9 md:h-11 md:w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/30 bg-black/35 text-white backdrop-blur-sm transition hover:bg-black/60"
           aria-label="Next slide"
         >
-          <ChevronRight className="h-5 w-5 text-slate-100" />
+          <ChevronRight className="h-5 w-5" />
         </button>
 
-        <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6">
-          <div className="grid items-center gap-14 lg:grid-cols-2">
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={activeSlide.id}
-                initial={{ opacity: 0, y: 26 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -20 }}
-                transition={{ duration: 0.55 }}
-              >
-                {/* <span className="mb-5 inline-block rounded-full border border-white/20 bg-white/10 px-3 py-1 text-sm font-bold uppercase tracking-widest text-white backdrop-blur-md">
-                  {activeSlide.badge}
-                </span> */}
-
-                <h1 className="mb-5 font-display text-4xl md:text-5xl font-bold leading-tight text-white drop-shadow-lg">
-                  {activeSlide.title}
-                  <br />
-                  <span className="text-teal-300">{activeSlide.highlight}</span>
-                </h1>
-
-                {/* <p className="mb-8 max-w-xl text-lg leading-relaxed text-white drop-shadow-[0_3px_12px_rgba(0,0,0,0.6)]">
-                  {activeSlide.description}
-                </p> */}
-
-               {activeSlide.primaryBtn && activeSlide.secondaryBtn &&( <div className="mb-10 flex flex-wrap gap-3">
-                  <Link
-                    to={activeSlide.primaryLink}
-                    className="btn-primary px-7 py-3"
-                  >
-                    {activeSlide.primaryBtn} 
-                  </Link>
-
-                  <Link
-                    to={activeSlide.secondaryLink}
-                    className="rounded-xl border border-white/30 bg-white/10 px-7 py-3 text-white transition hover:bg-white/20"
-                  >
-                    {activeSlide.secondaryBtn}
-                  </Link>
-                </div>)}
-
-                {/* <div className="grid grid-cols-2 gap-6 border-t border-white/20 pt-8 sm:grid-cols-4">
-                  {stats.map(({ val, suf, label }) => (
-                    <div key={label}>
-                      <p className="font-display text-3xl font-bold text-white">
-                        <Counter end={val} suffix={suf} />
-                      </p>
-                      <p className="mt-1 text-xs text-white/80">{label}</p>
-                    </div>
-                  ))}
-                </div> */}
-              </motion.div>
-            </AnimatePresence>
-
-            <div className="hidden lg:block" />
-          </div>
-
-          {/* Dots */}
-          <div className="mt-10 flex items-center justify-center gap-3">
-            {heroSlides.map((slide, index) => (
-              <button
-                key={slide.id}
-                onClick={() => goToSlide(index)}
-                className={`h-3 rounded-full transition-all duration-300 ${
-                  currentSlide === index
-                    ? "w-10 bg-white"
-                    : "w-3 bg-white/40 hover:bg-white/70"
-                }`}
-                aria-label={`Go to slide ${index + 1}`}
-              />
-            ))}
-          </div>
+        {/* Dots */}
+        <div className="absolute bottom-3 left-1/2 z-20 flex -translate-x-1/2 items-center justify-center gap-2 rounded-full bg-black/30 px-3 py-1.5 backdrop-blur-sm">
+          {heroSlides.map((slide, index) => (
+            <button
+              key={slide.id}
+              onClick={() => goToSlide(index)}
+              className={`h-2.5 rounded-full transition-all duration-300 ${
+                currentSlide === index
+                  ? "w-8 bg-white"
+                  : "w-2.5 bg-white/50 hover:bg-white/80"
+              }`}
+              aria-label={`Go to slide ${index + 1}`}
+            />
+          ))}
         </div>
       </section>
       {/* <section className="relative bg-gradient-to-br from-slate-950 via-blue-950 to-slate-950 text-white overflow-hidden">

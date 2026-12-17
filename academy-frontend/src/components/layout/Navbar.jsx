@@ -20,12 +20,12 @@ export default function Navbar() {
 
   return (
     <nav className="sticky top-0 z-50 border-b bg-white border-gray-100">
-      <div className="max-w-7xl mx-auto px-4 flex items-center justify-between h-32">
+      <div className="max-w-7xl mx-auto px-4 flex items-center justify-between h-16 md:h-20">
         <Link
           to="/"
           className={`font-bold text-xl ${dark ? "text-white" : "text-gray-900"}`}
         >
-          <img src={LOGO} alt="Logo" className="h-20 inline-block mr-2" />
+          <img src={LOGO} alt="Logo" className="h-12 md:h-14 w-auto inline-block mr-1" />
           {/* <span className="text-blue-500">DigitalIndian Skillacademy</span> */}
         </Link>
 
