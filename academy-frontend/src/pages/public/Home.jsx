@@ -15,11 +15,12 @@ import PageLoader from "../../components/ui/PageLoader";
 
 
 // Slider
-import bannerImg from "../../assates/banner.png";
-import Slider1 from '../../assates/india skill.jpg'
+// import bannerImg from "../../assates/banner.png";
+import Slider1 from '../../assates/about2.png'
 import Slider2 from '../../assates/building.png'
 import Slider3 from '../../assates/tiffinhub.png'
 import Slider4 from '../../assates/bengalcreations.png'
+// import Slider5 from '../../assates/'
 
 
 import Career from "../../assates/Career-Oriented.png";
@@ -222,18 +223,18 @@ const ORG_IMAGES = [
   },
 ];
 const heroSlides = [
+  // {
+  //   id: 1,
+  //   image: bannerImg,
+  //   title: " Learn New Skills, Build Your Future with",
+  //   highlight: "Confidence",
+  //   primaryBtn: "Browse Courses",
+  //   secondaryBtn: "See Placements",
+  //   primaryLink: "/courses",
+  //   secondaryLink: "/placements",
+  // },
   {
     id: 1,
-    image: bannerImg,
-    title: " Learn New Skills, Build Your Future with",
-    highlight: "Confidence",
-    primaryBtn: "Browse Courses",
-    secondaryBtn: "See Placements",
-    primaryLink: "/courses",
-    secondaryLink: "/placements",
-  },
-  {
-    id: 2,
     image: Slider1,
     title: "",
     highlight: "",
@@ -243,7 +244,7 @@ const heroSlides = [
     secondaryLink: "",
   },
   {
-    id: 3,
+    id: 2,
     image: Slider2,
     title: "",
     highlight: "",
@@ -253,7 +254,7 @@ const heroSlides = [
     secondaryLink: "",
   },
   {
-    id: 4,
+    id: 3,
     image: Slider3,
     title: "",
     highlight: "",
@@ -263,7 +264,7 @@ const heroSlides = [
     secondaryLink: "",
   },
   {
-    id: 5,
+    id: 4,
     image: Slider4,
     title: "",
     highlight: "",

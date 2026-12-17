@@ -59,7 +59,7 @@ export default function About() {
   return (
     <div>
       {/* HERO */}
-      <div
+      {/* <div
         className="relative text-white min-h-[380px] md:min-h-[480px] py-16 px-4 text-center flex flex-col justify-center items-center overflow-hidden"
         style={{
           backgroundImage: `url(${AboutImg})`,
@@ -67,12 +67,12 @@ export default function About() {
           backgroundPosition: "top center",
           backgroundRepeat: "no-repeat",
         }}
-      >
-        {/* Soft light gradient overlay to keep entire image 100% visible */}
-        <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-black/10 to-black/40"></div>
+      > */}
+      {/* Soft light gradient overlay to keep entire image 100% visible */}
+      {/* <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-black/10 to-black/40"></div> */}
 
-        {/* Text directly over image with crisp drop shadows */}
-      </div>
+      {/* Text directly over image with crisp drop shadows */}
+      {/* </div> */}
       {/* 🎥 YOUTUBE VIDEO SECTION */}
       <div>
         <h2 className="text-2xl font-bold text-gray-900 text-center mb-6">

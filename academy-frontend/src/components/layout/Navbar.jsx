@@ -6,13 +6,13 @@ import LOGO from "../../assates/digitalindan-logo.png";
 const LINKS = [
   { to: "/", label: "Home", icon: Home },
   { to: "/about", label: "About", icon: Info },
-  { to: "/courses", label: "Courses", icon: BookOpen },
-  // { to: "/courses", label: "Our Business", icon: BookOpen },
-  // { to: "/#", label: "Our Impact", icon: BookOpen },
+  // { to: "/courses", label: "Courses", icon: BookOpen },
+  { to: "/courses", label: "Our Business", icon: BookOpen },
+  { to: "/Impact", label: "Our Impact", icon: BookOpen },
   { to: "/placements", label: "Career", icon: Briefcase },
   { to: "/gallery", label: "Gallery", icon: Image },
-  { to: "/blog", label: "Blog", icon: FileText },
-  // { to: "/investors", label: "Investors", icon: FileText },
+  // { to: "/blog", label: "Blog", icon: FileText },
+  { to: "/investors", label: "Investors", icon: FileText },
   { to: "/contact", label: "Contact", icon: Phone },
 ];
 
@@ -95,7 +95,6 @@ export default function Navbar() {
               </NavLink>
             );
           })}
-
           <div className="p-4">
             <Link
               to="/contact"
