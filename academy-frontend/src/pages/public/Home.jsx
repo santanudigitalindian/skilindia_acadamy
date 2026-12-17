@@ -822,7 +822,7 @@ export default function Home() {
         <div className="max-w-7xl mx-auto px-4">
 
           <h2 className="text-2xl font-bold text-gray-900 text-center mb-8">
-           Our proud Assiotions 
+           Our proud Associations 
           </h2>
 
           <Swiper
