@@ -4,8 +4,8 @@ import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay, Navigation } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/navigation";
-import {AnimatePresence,motion,useInView} from 'framer-motion'
-import {ChevronRight ,ChevronLeft,ArrowRight} from 'lucide-react'
+import { AnimatePresence, motion, useInView } from 'framer-motion'
+import { ChevronRight, ChevronLeft, ArrowRight } from 'lucide-react'
 import CountUp from "react-countup";
 
 
@@ -19,7 +19,7 @@ import PageLoader from "../../components/ui/PageLoader";
 import bannerImg from "../../assates/banner.png";
 import Slider1 from '../../assates/india skill.jpg'
 import Slider2 from '../../assates/slider3.png'
-import Slider3 from '../../assates/tiffinhub_banner.png'
+import Slider3 from '../../assates/tiffinhub.png'
 import Slider4 from '../../assates/bengalcreations.png'
 
 
@@ -234,40 +234,40 @@ const heroSlides = [
     secondaryLink: "/placements",
   },
   {
-    id:2,
-    image:Slider1,
-    title:"",
-    highlight:"",
+    id: 2,
+    image: Slider1,
+    title: "",
+    highlight: "",
     primaryBtn: "",
     secondaryBtn: "",
     primaryLink: "",
     secondaryLink: "",
   },
   {
-    id:3,
-    image:Slider2,
-    title:"",
-    highlight:"",
+    id: 3,
+    image: Slider2,
+    title: "",
+    highlight: "",
     primaryBtn: "",
     secondaryBtn: "",
     primaryLink: "",
     secondaryLink: "",
   },
   {
-    id:4,
-    image:Slider3,
-    title:"",
-    highlight:"",
+    id: 4,
+    image: Slider3,
+    title: "",
+    highlight: "",
     primaryBtn: "",
     secondaryBtn: "",
     primaryLink: "",
     secondaryLink: "",
   },
   {
-    id:5,
-    image:Slider4,
-    title:"",
-    highlight:"",
+    id: 5,
+    image: Slider4,
+    title: "",
+    highlight: "",
     primaryBtn: "",
     secondaryBtn: "",
     primaryLink: "",
@@ -287,14 +287,14 @@ export default function Home() {
       api.get("/testimonials"),
       api.get("/faqs"),
     ]).then(([c, t, f]) => {
-        setCourses(c.data);
-        setTestimonials(t.data);
-        setFaqs(f.data);
-      }).catch(() => {})
+      setCourses(c.data);
+      setTestimonials(t.data);
+      setFaqs(f.data);
+    }).catch(() => { })
       .finally(() => setLoading(false));
   }, []);
 
- 
+
   useEffect(() => {
     const interval = setInterval(() => {
       setCurrentSlide((prev) => (prev + 1) % heroSlides.length);
@@ -318,8 +318,8 @@ export default function Home() {
   const activeSlide = heroSlides[currentSlide];
   const hasOverlayContent = Boolean(
     activeSlide.title ||
-      activeSlide.highlight ||
-      (activeSlide.primaryBtn && activeSlide.secondaryBtn)
+    activeSlide.highlight ||
+    (activeSlide.primaryBtn && activeSlide.secondaryBtn)
   );
   if (loading) {
     return (
@@ -437,11 +437,10 @@ export default function Home() {
             <button
               key={slide.id}
               onClick={() => goToSlide(index)}
-              className={`h-2.5 rounded-full transition-all duration-300 ${
-                currentSlide === index
-                  ? "w-8 bg-white"
-                  : "w-2.5 bg-white/50 hover:bg-white/80"
-              }`}
+              className={`h-2.5 rounded-full transition-all duration-300 ${currentSlide === index
+                ? "w-8 bg-white"
+                : "w-2.5 bg-white/50 hover:bg-white/80"
+                }`}
               aria-label={`Go to slide ${index + 1}`}
             />
           ))}
@@ -684,47 +683,47 @@ export default function Home() {
       )}
       {/* ── HERO LOWER CAROUSEL ── */}
       <section className="bg-white py-6 mt-6 relative z-10">
-  <div className="max-w-7xl mx-auto px-4">
-    
-    <h2 className="text-2xl font-bold text-gray-900 text-center mb-8">
-      Our Students Are Placed In
-    </h2>
+        <div className="max-w-7xl mx-auto px-4">
 
-    <Swiper
-      modules={[Autoplay, Navigation]}
-      spaceBetween={20}
-      slidesPerView={1}
-      loop={true}
-      navigation={true}
-      autoplay={{
-        delay: 2500,
-        disableOnInteraction: false,
-      }}
-      breakpoints={{
-        640: { slidesPerView: 2 },
-        1024: { slidesPerView: 5 },
-      }}
-      className="academyHeroSwiper"
-    >
-      {HERO_IMAGES.map((item, index) => (
-        <SwiperSlide key={index} className="flex justify-center">
-          
-          <div className="w-full max-w-[180px] h-[100px] flex items-center justify-center bg-white border border-gray-100 rounded-xl shadow-sm hover:shadow-md transition-all duration-300">
-            
-            <img
-              src={item.image}
-              alt={"IMG-" + index}
-              className="max-h-[70px] max-w-[140px] object-contain transition duration-300 group-hover:scale-105"
-            />
+          <h2 className="text-2xl font-bold text-gray-900 text-center mb-8">
+            Our Students Are Placed In
+          </h2>
 
-          </div>
+          <Swiper
+            modules={[Autoplay, Navigation]}
+            spaceBetween={20}
+            slidesPerView={1}
+            loop={true}
+            navigation={true}
+            autoplay={{
+              delay: 2500,
+              disableOnInteraction: false,
+            }}
+            breakpoints={{
+              640: { slidesPerView: 2 },
+              1024: { slidesPerView: 5 },
+            }}
+            className="academyHeroSwiper"
+          >
+            {HERO_IMAGES.map((item, index) => (
+              <SwiperSlide key={index} className="flex justify-center">
 
-        </SwiperSlide>
-      ))}
-    </Swiper>
+                <div className="w-full max-w-[180px] h-[100px] flex items-center justify-center bg-white border border-gray-100 rounded-xl shadow-sm hover:shadow-md transition-all duration-300">
 
-  </div>
-</section>
+                  <img
+                    src={item.image}
+                    alt={"IMG-" + index}
+                    className="max-h-[70px] max-w-[140px] object-contain transition duration-300 group-hover:scale-105"
+                  />
+
+                </div>
+
+              </SwiperSlide>
+            ))}
+          </Swiper>
+
+        </div>
+      </section>
       {/* ── CTA BANNER ── */}
       <section className="bg-gradient-to-r from-sky-300 to-sky-400 py-4 text-gray-800 text-center">
         <h2 className="text-3xl font-bold mb-3">
