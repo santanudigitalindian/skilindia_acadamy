@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { Home, Info, BookOpen, Briefcase, Image, FileText, Phone } from "lucide-react";
-import LOGO from "../../assates/logo.png";
+import LOGO from "../../assates/digitalindan-logo.png";
 
 const LINKS = [
   { to: "/", label: "Home", icon: Home },
