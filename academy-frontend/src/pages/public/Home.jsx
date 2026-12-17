@@ -18,7 +18,7 @@ import PageLoader from "../../components/ui/PageLoader";
 // Slider
 import bannerImg from "../../assates/banner.png";
 import Slider1 from '../../assates/india skill.jpg'
-import Slider2 from '../../assates/slider3.png'
+import Slider2 from '../../assates/building.png'
 import Slider3 from '../../assates/tiffinhub.png'
 import Slider4 from '../../assates/bengalcreations.png'
 
