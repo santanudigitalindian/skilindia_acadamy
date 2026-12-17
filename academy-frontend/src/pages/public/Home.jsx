@@ -1,10 +1,9 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay, Navigation } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/navigation";
-import { AnimatePresence, motion, useInView } from 'framer-motion'
 import { ChevronRight, ChevronLeft, ArrowRight } from 'lucide-react'
 import CountUp from "react-countup";
 
@@ -281,6 +280,7 @@ export default function Home() {
   const [openFaq, setOpenFaq] = useState(null);
   const [loading, setLoading] = useState(true);
   const [currentSlide, setCurrentSlide] = useState(0);
+  const heroSwiperRef = useRef(null);
   useEffect(() => {
     Promise.all([
       api.get("/courses?limit=8"),
@@ -294,33 +294,18 @@ export default function Home() {
       .finally(() => setLoading(false));
   }, []);
 
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setCurrentSlide((prev) => (prev + 1) % heroSlides.length);
-    }, 8000);
-
-    return () => clearInterval(interval);
-  }, []);
-
   const goToSlide = (index) => {
-    setCurrentSlide(index);
+    heroSwiperRef.current?.slideToLoop(index);
   };
 
   const prevSlide = () => {
-    setCurrentSlide((prev) => (prev === 0 ? heroSlides.length - 1 : prev - 1));
+    heroSwiperRef.current?.slidePrev();
   };
 
   const nextSlide = () => {
-    setCurrentSlide((prev) => (prev + 1) % heroSlides.length);
+    heroSwiperRef.current?.slideNext();
   };
 
-  const activeSlide = heroSlides[currentSlide];
-  const hasOverlayContent = Boolean(
-    activeSlide.title ||
-    activeSlide.highlight ||
-    (activeSlide.primaryBtn && activeSlide.secondaryBtn)
-  );
   if (loading) {
     return (
       <p className="min-h-screen flex items-center justify-center">
@@ -334,85 +319,99 @@ export default function Home() {
     <div>
       {/* ── HERO ── */}
       <section className="relative w-full overflow-hidden bg-white">
-        <AnimatePresence mode="wait">
-          {hasOverlayContent ? (
-            <motion.div
-              key={activeSlide.id}
-              className="relative flex min-h-[420px] md:min-h-[520px] items-center pt-12 pb-16"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.6, ease: "easeInOut" }}
-            >
-              <div
-                className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-                style={{
-                  backgroundImage: `url(${activeSlide.image})`,
-                }}
-              />
-              <div className="absolute inset-0 z-[1] bg-black/35" />
+        <Swiper
+          modules={[Autoplay]}
+          slidesPerView={1}
+          loop={true}
+          autoHeight={true}
+          speed={600}
+          autoplay={{
+            delay: 3500,
+            disableOnInteraction: false,
+            pauseOnMouseEnter: true,
+          }}
+          onSwiper={(swiper) => {
+            heroSwiperRef.current = swiper;
+          }}
+          onSlideChange={(swiper) => {
+            setCurrentSlide(swiper.realIndex);
+          }}
+          className="w-full"
+        >
+          {heroSlides.map((slide) => {
+            const hasOverlayContent = Boolean(
+              slide.title ||
+                slide.highlight ||
+                (slide.primaryBtn && slide.secondaryBtn)
+            );
 
-              <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6">
-                <div className="grid items-center gap-14 lg:grid-cols-2">
-                  <motion.div
-                    initial={{ opacity: 0, y: 26 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -20 }}
-                    transition={{ duration: 0.55 }}
-                  >
-                    <h1 className="mb-5 font-display text-4xl md:text-5xl font-bold leading-tight text-white drop-shadow-lg">
-                      {activeSlide.title}
-                      <br />
-                      <span className="text-teal-300">{activeSlide.highlight}</span>
-                    </h1>
+            return (
+              <SwiperSlide key={slide.id} className="w-full">
+                {hasOverlayContent ? (
+                  <div className="relative flex min-h-[420px] md:min-h-[520px] items-center pt-12 pb-16">
+                    <div
+                      className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+                      style={{
+                        backgroundImage: `url(${slide.image})`,
+                      }}
+                    />
+                    <div className="absolute inset-0 z-[1] bg-black/35" />
 
-                    {activeSlide.primaryBtn && activeSlide.secondaryBtn && (
-                      <div className="flex flex-wrap gap-3">
-                        <Link
-                          to={activeSlide.primaryLink}
-                          className="btn-primary px-7 py-3"
-                        >
-                          {activeSlide.primaryBtn}
-                        </Link>
+                    <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6">
+                      <div className="grid items-center gap-14 lg:grid-cols-2">
+                        <div>
+                          <h1 className="mb-5 font-display text-4xl md:text-5xl font-bold leading-tight text-white drop-shadow-lg">
+                            {slide.title}
+                            <br />
+                            <span className="text-teal-300">
+                              {slide.highlight}
+                            </span>
+                          </h1>
 
-                        <Link
-                          to={activeSlide.secondaryLink}
-                          className="rounded-xl border border-white/30 bg-white/10 px-7 py-3 text-white transition hover:bg-white/20"
-                        >
-                          {activeSlide.secondaryBtn}
-                        </Link>
+                          {slide.primaryBtn && slide.secondaryBtn && (
+                            <div className="flex flex-wrap gap-3">
+                              <Link
+                                to={slide.primaryLink}
+                                className="btn-primary px-7 py-3"
+                              >
+                                {slide.primaryBtn}
+                              </Link>
+
+                              <Link
+                                to={slide.secondaryLink}
+                                className="rounded-xl border border-white/30 bg-white/10 px-7 py-3 text-white transition hover:bg-white/20"
+                              >
+                                {slide.secondaryBtn}
+                              </Link>
+                            </div>
+                          )}
+                        </div>
+
+                        <div className="hidden lg:block" />
                       </div>
-                    )}
-                  </motion.div>
-
-                  <div className="hidden lg:block" />
-                </div>
-              </div>
-            </motion.div>
-          ) : (
-            <motion.div
-              key={activeSlide.id}
-              className="relative w-full overflow-hidden"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.6, ease: "easeInOut" }}
-            >
-              <div
-                aria-hidden="true"
-                className="absolute inset-0 bg-cover bg-center blur-2xl scale-110 opacity-85"
-                style={{
-                  backgroundImage: `url(${activeSlide.image})`,
-                }}
-              />
-              <img
-                src={activeSlide.image}
-                alt={`Hero banner ${activeSlide.id}`}
-                className="relative z-[1] mx-auto block w-full h-auto max-h-[calc(100vh-4rem)] md:max-h-[calc(100vh-5rem)] object-contain"
-              />
-            </motion.div>
-          )}
-        </AnimatePresence>
+                    </div>
+                  </div>
+                ) : (
+                  <div className="relative w-full overflow-hidden">
+                    <div
+                      aria-hidden="true"
+                      className="absolute inset-0 bg-cover bg-center blur-2xl scale-110 opacity-85"
+                      style={{
+                        backgroundImage: `url(${slide.image})`,
+                      }}
+                    />
+                    <img
+                      src={slide.image}
+                      alt={`Hero banner ${slide.id}`}
+                      onLoad={() => heroSwiperRef.current?.updateAutoHeight()}
+                      className="relative z-[1] mx-auto block w-full h-auto max-h-[calc(100vh-4rem)] md:max-h-[calc(100vh-5rem)] object-contain"
+                    />
+                  </div>
+                )}
+              </SwiperSlide>
+            );
+          })}
+        </Swiper>
 
         {/* Arrows */}
         <button
