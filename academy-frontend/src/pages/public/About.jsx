@@ -104,15 +104,15 @@ export default function About() {
               />
             </div>
             <p className="text-gray-600 leading-relaxed mb-4">
-              Digital Indian Skill Academy is a premier training institute
-              focused on building industry-ready professionals in cutting-edge
-              technologies.
+              DigitalIndian Group is an entrepreneurial business ecosystem
+              focused on developing and managing businesses across multiple
+              sectors.
             </p>
             <p className="text-gray-600 leading-relaxed">
-              We specialize in Artificial Intelligence (AI), Machine Learning
-              (ML), and other high-demand IT and digital skills to help
-              students, professionals, and entrepreneurs succeed in today’s
-              digital economy.
+              With interests spanning hospitality, food commerce, ecommerce,
+              skill development and technology solutions, we bring together
+              business innovation, digital capabilities and operational
+              expertise to create sustainable opportunities.
             </p>
           </div>
 
@@ -129,15 +129,15 @@ export default function About() {
               />
             </div>
             <p className="text-gray-600 leading-relaxed mb-4">
-              DigitalIndian Skillacademy was founded with a single mission:
-              bridge the gap between traditional education and industry demands.
-              We provide career-ready skills through practical, hands-on
-              training led by working professionals.
+              Our approach is driven by a simple belief: businesses should
+              create value not only for customers and stakeholders, but also for
+              the communities and people they serve. We are continuously
+              exploring new markets, developing strategic partnerships and
+              building business models designed for long-term growth.
             </p>
             <p className="text-gray-600 leading-relaxed">
-              Our curriculum is continuously updated to reflect the latest
-              industry trends, tools, and technologies — ensuring every student
-              graduates with skills that are relevant today.
+              Our vision is to connect businesses, technology and people to
+              create meaningful economic opportunities.
             </p>
           </div>
 
@@ -147,9 +147,9 @@ export default function About() {
               Key Highlights
             </h2>
             <p className="text-gray-600 leading-relaxed mb-4">
-              Industry-focused curriculum Hands-on practical training Live
-              projects & case studies Internship & placement assistance
-              Experienced industry trainers Recognized certification programs
+              <h4 className="text-lg font-bold">Diverse Businesses. One Shared Vision</h4>     
+              Our business portfolio brings together distinct business initiatives
+              under a common entrepreneurial vision.
             </p>
           </div>
 

@@ -11,6 +11,9 @@ import Blogs          from './pages/public/Blogs'
 import BlogDetail     from './pages/public/BlogDetail'
 import Gallery        from './pages/public/Gallery'
 import Placements     from './pages/public/Placements'
+import Hospitality    from './pages/public/Hospitality'
+import Impact         from './pages/public/Impact'
+import Investors      from './pages/public/Investors'
 import AdminLogin     from './pages/admin/Login'
 import AdminDashboard from './pages/admin/Dashboard'
 import AdminEnquiries from './pages/admin/Enquiries'
@@ -42,6 +45,11 @@ export default function App() {
           <Route path="/blog/:slug"     element={<BlogDetail />} />
           <Route path="/gallery"        element={<Gallery />} />
           <Route path="/placements"     element={<Placements />} />
+          <Route path="/hospitality"    element={<Hospitality />} />
+          <Route path="/Impact"         element={<Impact />} />
+          <Route path="/impact"         element={<Impact />} />
+          <Route path="/investors"      element={<Investors />} />
+          <Route path="/Investors"      element={<Investors />} />
         </Route>
 
         {/* Admin login */}

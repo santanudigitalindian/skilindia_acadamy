@@ -4,7 +4,16 @@ import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay, Navigation } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/navigation";
-import { ChevronRight, ChevronLeft, ArrowRight } from 'lucide-react'
+import {
+  ChevronRight,
+  ChevronLeft,
+  ArrowRight,
+  ArrowUpRight,
+  Building2,
+  Utensils,
+  ShoppingBag,
+  GraduationCap,
+} from "lucide-react";
 import CountUp from "react-countup";
 
 
@@ -274,6 +283,62 @@ const heroSlides = [
     secondaryLink: "",
   },
 ];
+
+const GROUP_BUSINESSES = [
+  {
+    number: "01",
+    name: "DIGITALINDIAN HOSPITALITY",
+    tagline: "Stay. Travel. Experience.",
+    description:
+      "Developing an integrated hospitality and travel ecosystem connecting homestays, managed properties, travel services and curated local experiences while supporting local hospitality entrepreneurs.",
+    image: Slider2,
+    cta: "Explore Hospitality",
+    to: "/hospitality",
+    icon: Building2,
+    accent: "from-sky-500 to-blue-700",
+    badge: "Hospitality & Travel",
+  },
+  {
+    number: "02",
+    name: "TIFFINHUB",
+    tagline: "Good Food. Everyday Convenience.",
+    description:
+      "A food commerce platform connecting customers with food providers through accessible meal solutions and a growing delivery network, creating opportunities for local food entrepreneurs.",
+    image: Slider3,
+    cta: "Visit TiffinHub",
+    href: "https://www.tiffinhub.shop/",
+    icon: Utensils,
+    accent: "from-amber-500 to-orange-600",
+    badge: "Food Commerce",
+  },
+  {
+    number: "03",
+    name: "BENGALCREATIONS",
+    tagline: "Celebrating Craft. Connecting Markets.",
+    description:
+      "An ecommerce and marketplace initiative bringing regional products, fashion, handicrafts and lifestyle offerings to wider markets—connecting local vendors and creators across boundaries.",
+    image: Slider4,
+    cta: "Explore BengalCreations",
+    href: "https://bengalcreations.in/",
+    icon: ShoppingBag,
+    accent: "from-rose-600 to-red-800",
+    badge: "Ecommerce & Craft",
+  },
+  {
+    number: "04",
+    name: "DIGITALINDIAN SKILL ACADEMY",
+    tagline: "Skills. Opportunities. Employability.",
+    description:
+      "Focused on industry-oriented vocational training, practical learning, apprenticeships and employment-linked skill development connecting education with real workplace requirements.",
+    image: Slider1,
+    cta: "Explore Skill Academy",
+    to: "/courses",
+    icon: GraduationCap,
+    accent: "from-blue-600 to-indigo-800",
+    badge: "Skill Development",
+  },
+];
+
 export default function Home() {
   const [courses, setCourses] = useState([]);
   const [testimonials, setTestimonials] = useState([]);
@@ -306,15 +371,6 @@ export default function Home() {
   const nextSlide = () => {
     heroSwiperRef.current?.slideNext();
   };
-
-  if (loading) {
-    return (
-      <p className="min-h-screen flex items-center justify-center">
-        Loading...
-      </p>
-    );
-  }
-
 
   return (
     <div>
@@ -534,8 +590,88 @@ export default function Home() {
           </Swiper>
         </div>
       </section>
+      {/* ── OUR 4 BUSINESS VERTICALS ── */}
+      <section className="py-12 bg-gray-50">
+        <div className="max-w-7xl mx-auto px-4">
+          <div className="text-center max-w-2xl mx-auto mb-10">
+            <p className="text-xs font-bold uppercase tracking-widest text-blue-600 mb-2">
+              DIGITALINDIAN GROUP
+            </p>
+            <h2 className="text-3xl font-bold text-gray-900 mb-3">
+              BUILDING BUSINESSES. CREATING OPPORTUNITIES.
+            </h2>
+            <p className="text-gray-600 text-sm sm:text-base">
+              A diversified business group creating value across hospitality,
+              commerce, technology and skill development.
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-6">
+            {GROUP_BUSINESSES.map((biz) => {
+              const BizIcon = biz.icon;
+
+              return (
+                <div
+                  key={biz.number}
+                  className="group flex flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm hover:shadow-lg transition-all duration-300"
+                >
+                  <div className="relative h-52 w-full overflow-hidden bg-slate-100">
+                    <img
+                      src={biz.image}
+                      alt={biz.name}
+                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                    <div className="absolute top-3 left-3">
+                      <span
+                        className={`inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r ${biz.accent} px-3 py-1 text-xs font-semibold text-white shadow-sm`}
+                      >
+                        <BizIcon className="h-3.5 w-3.5" />
+                        {biz.badge}
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="flex flex-1 flex-col p-6">
+                    <p className="text-xs font-semibold uppercase tracking-wider text-blue-600 mb-1">
+                      {biz.tagline}
+                    </p>
+                    <h3 className="text-xl font-bold text-gray-900 mb-2">
+                      {biz.name}
+                    </h3>
+                    <p className="text-sm text-gray-600 leading-relaxed flex-1 mb-5">
+                      {biz.description}
+                    </p>
+
+                    <div>
+                      {biz.href ? (
+                        <a
+                          href={biz.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-2 rounded-lg bg-slate-900 hover:bg-blue-600 text-white text-sm font-semibold px-5 py-2.5 transition-colors"
+                        >
+                          {biz.cta}
+                          <ArrowUpRight className="h-4 w-4" />
+                        </a>
+                      ) : (
+                        <Link
+                          to={biz.to}
+                          className="inline-flex items-center gap-2 rounded-lg bg-slate-900 hover:bg-blue-600 text-white text-sm font-semibold px-5 py-2.5 transition-colors"
+                        >
+                          {biz.cta}
+                          <ArrowRight className="h-4 w-4" />
+                        </Link>
+                      )}
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
       {/* ── COURSES ── */}
-      <section className="py-16 bg-gray-50">
+      {/* <section className="py-16 bg-gray-50">
         <div className="max-w-7xl mx-auto px-4">
           <div className="text-center mb-10">
             <h2 className="text-3xl font-bold text-gray-900 mb-3">
@@ -562,10 +698,10 @@ export default function Home() {
             </Link>
           </div>
         </div>
-      </section>
+      </section> */}
 
       {/* ── WHY US ── */}
-      <section className="py-16 bg-white">
+      {/* <section className="py-16 bg-white">
         <div className="max-w-7xl mx-auto px-4">
           <div className="text-center mb-12">
             <h2 className="text-3xl font-bold text-gray-900 mb-3">
@@ -603,7 +739,7 @@ export default function Home() {
             ))}
           </div>
         </div>
-      </section>
+      </section> */}
 
       {/* ── TESTIMONIALS ── */}
       {testimonials.length > 0 && (
@@ -686,7 +822,7 @@ export default function Home() {
         <div className="max-w-7xl mx-auto px-4">
 
           <h2 className="text-2xl font-bold text-gray-900 text-center mb-8">
-            Our Students Are Placed In
+           Our proud Assiotions 
           </h2>
 
           <Swiper

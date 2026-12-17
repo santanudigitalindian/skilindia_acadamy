@@ -1,19 +1,70 @@
 import EnquiryForm from "../../components/forms/EnquiryForm";
-import { Mail, Phone, MapIcon } from "lucide-react";
+import { Mail, Phone, MapIcon, Globe, MapPin, Clock } from "lucide-react";
 import ContactImg from "../../assates/contact.png";
+
+const CONTACT_ITEMS = [
+  {
+    icon: Mail,
+    label: "Email",
+    value: "corporate@digitalindian.org",
+    href: "mailto:corporate@digitalindian.org",
+  },
+  {
+    icon: Globe,
+    label: "Website",
+    value: "www.digitalindian.org",
+    href: "https://www.digitalindian.org/",
+    external: true,
+  },
+  {
+    icon: Phone,
+    label: "Phone",
+    value: "9830640814 | 7908735132",
+  },
+  {
+    icon: MapPin,
+    label: "Location",
+    value: "Kolkata | Bhubaneswar | India",
+  },
+  {
+    icon: MapIcon,
+    label: "Office Address",
+    value:
+      "Digital Indian EN-9, Sector V, Salt Lake Kolkata, West Bengal India - 700091",
+  },
+  {
+    icon: Clock,
+    label: "Hours",
+    value: "Mon–Sun: 9 AM – 7 PM",
+  },
+];
+
 export default function Contact() {
   return (
     <div className="min-h-screen bg-gray-50 pb-4">
-      <div className=" text-gray-800 py-20 text-center px-4"
+      <div
+        className="relative text-white py-20 text-center px-4"
         style={{
           backgroundImage: `url(${ContactImg})`,
           backgroundSize: "cover",
           backgroundPosition: "center",
         }}
       >
-        <h1 className="text-4xl font-bold mb-3">Contact Us</h1>
-        <p className="text-gray-900">We'd love to hear from you. Let's talk!</p>
+        <div className="absolute inset-0 bg-slate-900/65" />
+        <div className="relative z-10 max-w-2xl mx-auto">
+          <p className="text-xs font-semibold uppercase tracking-widest text-sky-300 mb-2">
+            LET&apos;S CONNECT
+          </p>
+          <h1 className="text-3xl sm:text-4xl font-bold mb-3">
+            Ideas. Partnerships. Opportunities.
+          </h1>
+          <p className="text-slate-100 text-sm sm:text-base">
+            Have a business proposal, partnership opportunity or enquiry? We
+            would be pleased to hear from you.
+          </p>
+        </div>
       </div>
+
       <div className="max-w-5xl mx-auto px-4 py-14 grid md:grid-cols-2 gap-10">
         <div>
           <h2 className="text-2xl font-bold text-gray-900 mb-6">
@@ -23,37 +74,40 @@ export default function Contact() {
             <EnquiryForm source="contact" />
           </div>
         </div>
-        <div className="space-y-6">
-          <h2 className="text-2xl font-bold text-gray-900">Get in Touch</h2>
-          {[
-            { icon: Mail, label: "Phone", value: "9830640814 | 7908735132" },
-            {
-              icon: Phone,
-              label: "Email",
-              value: "digitalindian.skillacademy@gmail.com",
-            },
-            {
-              icon: MapIcon,
-              label: "Address",
-              value: `Digital Indian EN-9, Sector V,
-                      Salt Lake Kolkata,
-                      West Bengal India - 700091`,
-            },
-            { icon: "⏰", label: "Hours", value: "Mon–Sun: 9 AM – 7 PM" },
-          ].map((i) => (
-            <div
-              key={i.label}
-              className="flex gap-4 p-4 bg-white rounded-xl border border-gray-100"
-            >
-              <i.icon size={24} className="text-blue-500" />
-              <div>
-                <p className="text-xs text-gray-400 font-medium">{i.label}</p>
-                <p className="text-gray-800 font-medium">{i.value}</p>
+        <div className="space-y-4">
+          <div>
+            <p className="text-xs font-bold uppercase tracking-widest text-blue-600 mb-1">
+              DigitalIndian Group
+            </p>
+            <h2 className="text-2xl font-bold text-gray-900">Get in Touch</h2>
+          </div>
+          {CONTACT_ITEMS.map((i) => {
+            const Icon = i.icon;
+            return (
+              <div
+                key={i.label}
+                className="flex items-start gap-4 p-4 bg-white rounded-xl border border-gray-100 shadow-sm"
+              >
+                <Icon size={22} className="text-blue-600 shrink-0 mt-0.5" />
+                <div>
+                  <p className="text-xs text-gray-400 font-medium">{i.label}</p>
+                  {i.href ? (
+                    <a
+                      href={i.href}
+                      target={i.external ? "_blank" : undefined}
+                      rel={i.external ? "noopener noreferrer" : undefined}
+                      className="text-gray-800 font-medium hover:text-blue-600 transition-colors break-all"
+                    >
+                      {i.value}
+                    </a>
+                  ) : (
+                    <p className="text-gray-800 font-medium">{i.value}</p>
+                  )}
+                </div>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
-       
       </div>
        <div>
           <h2 className="text-2xl font-bold text-gray-900 text-center mb-8 p-2 border-b border-gray-200">
