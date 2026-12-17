@@ -7,9 +7,12 @@ const LINKS = [
   { to: "/", label: "Home", icon: Home },
   { to: "/about", label: "About", icon: Info },
   { to: "/courses", label: "Courses", icon: BookOpen },
+  // { to: "/courses", label: "Our Business", icon: BookOpen },
+  // { to: "/#", label: "Our Impact", icon: BookOpen },
   { to: "/placements", label: "Career", icon: Briefcase },
   { to: "/gallery", label: "Gallery", icon: Image },
   { to: "/blog", label: "Blog", icon: FileText },
+  // { to: "/investors", label: "Investors", icon: FileText },
   { to: "/contact", label: "Contact", icon: Phone },
 ];
 
@@ -37,10 +40,9 @@ export default function Navbar() {
                 to={l.to}
                 end={l.to === "/"}
                 className={({ isActive }) =>
-                  `px-3 py-1.5 rounded-md text-sm font-medium transition-colors flex items-center gap-2 ${
-                    isActive
-                      ? "text-blue-500 bg-blue-50/10"
-                      : "text-gray-600 hover:text-gray-900"
+                  `px-3 py-1.5 rounded-md text-sm font-medium transition-colors flex items-center gap-2 ${isActive
+                    ? "text-blue-500 bg-blue-50/10"
+                    : "text-gray-600 hover:text-gray-900"
                   }`
                 }
               >
@@ -79,14 +81,12 @@ export default function Navbar() {
                 end={l.to === "/"}
                 onClick={() => setOpen(false)}
                 className={({ isActive }) =>
-                  `px-4 py-3 text-sm font-medium border-b flex items-center gap-2 ${
-                    dark ? "border-slate-700" : "border-gray-50"
-                  } ${
-                    isActive
-                      ? "text-blue-500"
-                      : dark
-                        ? "text-slate-300"
-                        : "text-gray-700"
+                  `px-4 py-3 text-sm font-medium border-b flex items-center gap-2 ${dark ? "border-slate-700" : "border-gray-50"
+                  } ${isActive
+                    ? "text-blue-500"
+                    : dark
+                      ? "text-slate-300"
+                      : "text-gray-700"
                   }`
                 }
               >

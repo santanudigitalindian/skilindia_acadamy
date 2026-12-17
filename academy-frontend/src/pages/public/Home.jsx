@@ -341,8 +341,8 @@ export default function Home() {
           {heroSlides.map((slide) => {
             const hasOverlayContent = Boolean(
               slide.title ||
-                slide.highlight ||
-                (slide.primaryBtn && slide.secondaryBtn)
+              slide.highlight ||
+              (slide.primaryBtn && slide.secondaryBtn)
             );
 
             return (
@@ -481,7 +481,7 @@ export default function Home() {
       </section> */}
 
       {/* ── STATS BAR ── */}
-      <section className="bg-sky-400 py-4">
+      {/* <section className="bg-sky-400 py-4">
         <div className="max-w-7xl mx-auto px-2 grid grid-cols-2 md:grid-cols-4 gap-6 text-white text-center">
           {[
             ["5000+", "Students Trained"],
@@ -495,7 +495,7 @@ export default function Home() {
             </div>
           ))}
         </div>
-      </section>
+      </section> */}
       {/* ── HERO LOWER CAROUSEL ── */}
       <section className="bg-white py-6 mt-6 relative z-10">
         <div className="max-w-7xl mx-auto px-4">
