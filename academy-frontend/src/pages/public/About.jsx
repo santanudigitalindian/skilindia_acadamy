@@ -2,52 +2,78 @@
 import { Link } from "react-router-dom";
 import ABOUT from "../../assates/about.png";
 import Mission from "../../assates/mission.png";
-import Rimi from "../../assates/rimi.jpeg";
-import Soumojit from "../../assates/soumojit.png";
+import smita from "../../assates/smita.jpeg";
+import indranil from "../../assates/indranil.jpeg";
 import Suvosree from "../../assates/suvosree.png";
 import Pic1 from "../../assets/biswajit_b.png";
 import Pic2 from "../../assets/piu.jpeg";
 import Trainer from "../../assets/tranner.png";
 import AboutImg from "../../assates/about2.png";
+import cto from "../../assates/cto.png"
+import manager from "../../assates/manager.png"
+import iteng from "../../assates/ITENG.png"
+import Chiefarchitect from "../../assates/Chiefarchitect.png"
+import j from "../../assates/BUS.png"
 
 const team = [
   {
     index: 1,
-    name: "Biswajit B.",
-    role: "Management Director",
-    img: Pic1,
-    bio: "A Management Director identifies opportunities, builds client relationships, drives sales, and develops strategies for business growth.",
+    name: "P",
+    role: "CTO",
+    img: cto,
+    bio: "Drives technology architecture, cloud systems, and scalable enterprise platforms across GIS and IT domains.",
   },
   {
     index: 2,
-    name: "Rimi B.",
-    role: "HR Manager",
-    img: Rimi,
-    bio: "Leads talent acquisition, employee engagement, and organizational development initiatives, fostering a high-performance culture aligned with business goals.",
+    name: "S",
+    role: "Head of GIS & Remote Sensing",
+    img: manager,
+    bio: "Expert in spatial data analysis, satellite imagery, and large-scale geospatial project execution.",
   },
   {
     index: 3,
-    name: "Soumojit M.",
-    role: "IT Officer",
-    img: Soumojit,
-    bio: "Manages IT infrastructure, system security, and enterprise applications, ensuring seamless digital operations and scalable technology solutions.",
+    name: "S",
+    role: "Head of IT & Engineering",
+    img: iteng,
+    bio: "Specialist in full-stack development, Web GIS platforms, and high-performance system integration.",
   },
   {
     index: 4,
-    name: "Suvosree R.",
-    role: "Training Officer",
-    img: Suvosree,
-    bio: "Designs and delivers industry-focused training programs, empowering learners with practical skills in GIS, IT, and emerging technologies.",
+    name: "J.",
+    role: "Head of Global Operations",
+    img: j,
+    bio: "Leads global operations, strategic partnerships, and cross-regional execution, ensuring efficient delivery and scalable growth across GIS and IT services.",
   },
   {
     index: 5,
+    name: "Prosenjit D.",
+    role: "BDM",
+    img: Chiefarchitect,
+    bio: "Leads project management, technical planning, resource allocation, and timely execution across enterprise GIS and IT projects.",
+  },
+  {
+    index: 5,
+    name: "Indranil B.",
+    role: "BDM",
+    img: indranil,
+    bio: "Identifies opportunities, Builds Clint Relationships, and Develops Business Growth.",
+  },
+  {
+    index: 6,
+    name: "Smita S.",
+    role: "HR Manager",
+    img: smita,
+    bio: "Leads talent acquisition, employee engagement, and organizational development initiatives, fostering a high-performance culture aligned with business goals.",
+  },
+  {
+    index: 7,
     name: "Piu S.",
     role: "Operations Manager",
     img: Pic2,
     bio: "An Operations Manager oversees daily operations, manages teams, improves processes, and ensures efficient business performance and productivity.",
   },
   {
-    index: 6,
+    index: 8,
     name: "Pradip G.",
     role: "IT Engineer",
     img: Trainer,
@@ -168,44 +194,46 @@ export default function About() {
             ))}
           </div> */}
         </div>
+      </div>
 
-        {/* TEAM */}
-        <div>
-          <h2 className="text-2xl font-bold text-gray-900 text-center mb-8">
-            Our Core Team
-          </h2>
+      {/* TEAM */}
+      <div className="max-w-[1400px] mx-auto px-4 pb-16">
+        <h2 className="text-2xl font-bold text-gray-900 text-center mb-8">
+          Our Core Team
+        </h2>
 
-          <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-6 max-w-6xl mx-auto">
-            {team.map(({ name, role, bio, img, index }) => (
-              <div
-                key={index}
-                className="group relative rounded-xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-xl transition-all duration-300"
-              >
-                {img ? (
-                  <img
-                    src={img}
-                    alt={name}
-                    className="w-full h-64 object-cover group-hover:scale-110 transition duration-500"
-                  />
-                ) : (
-                  <div className="h-64 flex items-center justify-center bg-blue-500 text-white text-4xl font-bold">
-                    {name.charAt(0)}
-                  </div>
-                )}
-
-                <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition duration-300 flex flex-col justify-center items-center text-center px-4 text-white">
-                  <h3 className="font-semibold text-lg mb-1">{name}</h3>
-                  <p className="text-blue-300 text-xs font-semibold mb-2">
-                    {role}
-                  </p>
-                  <p className="text-white/80 text-xs leading-relaxed">{bio}</p>
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6">
+          {team.map(({ name, role, bio, img, index }, idx) => (
+            <div
+              key={`${index}-${name}-${idx}`}
+              className="group relative rounded-xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-xl transition-all duration-300"
+            >
+              {img ? (
+                <img
+                  src={img}
+                  alt={name}
+                  className="w-full h-64 object-cover object-top group-hover:scale-110 transition duration-500"
+                />
+              ) : (
+                <div className="h-64 flex items-center justify-center bg-blue-500 text-white text-4xl font-bold">
+                  {name.charAt(0)}
                 </div>
-              </div>
-            ))}
-          </div>
-        </div>
+              )}
 
-        {/* CTA */}
+              <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition duration-300 flex flex-col justify-center items-center text-center px-4 text-white">
+                <h3 className="font-semibold text-lg mb-1">{name}</h3>
+                <p className="text-blue-300 text-xs font-semibold mb-2">
+                  {role}
+                </p>
+                <p className="text-white/80 text-xs leading-relaxed">{bio}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* CTA */}
+      <div className="max-w-5xl mx-auto px-4 pb-16">
         <div className="bg-blue-600 rounded-2xl p-10 text-white text-center">
           <h2 className="text-2xl font-bold mb-3">
             Ready to Build Your Future?
