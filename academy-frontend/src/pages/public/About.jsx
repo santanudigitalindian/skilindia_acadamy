@@ -60,7 +60,7 @@ const team = [
     name: "Indranil B.",
     role: "BDM",
     img: indranil,
-    bio: "Identifies opportunities, Builds Clint Relationships, and Develops Business Growth.",
+    bio: "Identifies opportunities, Builds Client Relationships, and Develops Business Growth.",
   },
   {
     index: 7,
@@ -74,14 +74,14 @@ const team = [
     name: "Piu S.",
     role: "Operations Manager",
     img: Pic2,
-    bio: "An Operations Manager oversees daily operations, manages teams, improves processes, and ensures efficient business performance and productivity.",
+    bio: "Oversees daily operations, manages teams, improves processes, and ensures efficient business performance and productivity.",
   },
   {
     index: 9,
     name: "Pradip G.",
     role: "IT Engineer",
     img: Trainer,
-    bio: "An IT Engineer designs, develops, maintains, and troubleshoots computer systems, software, networks, and technology solutions efficiently.",
+    bio: "Designs, develops, maintains, and troubleshoots computer systems, software, networks, and technology solutions efficiently.",
   },
   {
     index: 10,

@@ -336,6 +336,12 @@ const GROUP_BUSINESSES = [
   },
 ];
 
+const HERO_AUTOPLAY = {
+  delay: 7000,
+  disableOnInteraction: false,
+  pauseOnMouseEnter: false,
+};
+
 export default function Home() {
   const [courses, setCourses] = useState([]);
   const [testimonials, setTestimonials] = useState([]);
@@ -376,18 +382,18 @@ export default function Home() {
       {/* ── HERO ── */}
       <section className="relative w-full overflow-hidden bg-white">
         <Swiper
+          key="hero-banner-swiper"
           modules={[Autoplay]}
           slidesPerView={1}
           loop={true}
           autoHeight={true}
-          speed={600}
-          autoplay={{
-            delay: 3500,
-            disableOnInteraction: false,
-            pauseOnMouseEnter: true,
-          }}
+          speed={1200}
+          autoplay={HERO_AUTOPLAY}
           onSwiper={(swiper) => {
             heroSwiperRef.current = swiper;
+            if (swiper.autoplay && !swiper.autoplay.running) {
+              swiper.autoplay.start();
+            }
           }}
           onSlideChange={(swiper) => {
             setCurrentSlide(swiper.realIndex);
@@ -459,8 +465,9 @@ export default function Home() {
                     <img
                       src={slide.image}
                       alt={`Hero banner ${slide.id}`}
+                      draggable={false}
                       onLoad={() => heroSwiperRef.current?.updateAutoHeight()}
-                      className="relative z-[1] mx-auto block w-full h-auto max-h-[calc(100vh-4rem)] md:max-h-[calc(100vh-5rem)] object-contain"
+                      className="relative z-[1] mx-auto block w-full h-auto max-h-[calc(100vh-4rem)] md:max-h-[calc(100vh-5rem)] object-contain select-none"
                     />
                   </div>
                 )}
