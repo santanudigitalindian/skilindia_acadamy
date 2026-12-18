@@ -16,21 +16,18 @@ import {
 } from "lucide-react";
 import CountUp from "react-countup";
 
-
 import api from "../../api/axios";
 import EnquiryForm from "../../components/forms/EnquiryForm";
 import CourseCard from "../../components/sections/CourseCard";
 import PageLoader from "../../components/ui/PageLoader";
 
-
 // Slider
 // import bannerImg from "../../assates/banner.png";
-import Slider1 from '../../assates/about2.png'
-import Slider2 from '../../assates/building.png'
-import Slider3 from '../../assates/tiffinhub.png'
-import Slider4 from '../../assates/bengalcreations.png'
+import Slider1 from "../../assates/about2.png";
+import Slider2 from "../../assates/building.png";
+import Slider3 from "../../assates/tiffinhub.png";
+import Slider4 from "../../assates/bengalcreations.png";
 // import Slider5 from '../../assates/'
-
 
 import Career from "../../assates/Career-Oriented.png";
 import Trainers from "../../assates/Experienced-Trainers.png";
@@ -77,7 +74,7 @@ import Wipro from "../../assates/Wipro-logo.png";
 import TSSI from "../../assates/TSSi.png";
 import UTKARSHA_BANGLA from "../../assates/utkarsha-bangla.png";
 import TELECOM_SECTOR_SKILL_COUNCIL from "../../assates/telecom-sector-skill-council.png";
-import MESC from "../../assates/mesc.png"
+import MESC from "../../assates/mesc.png";
 
 const BENEFITS = [
   {
@@ -352,11 +349,13 @@ export default function Home() {
       api.get("/courses?limit=8"),
       api.get("/testimonials"),
       api.get("/faqs"),
-    ]).then(([c, t, f]) => {
-      setCourses(c.data);
-      setTestimonials(t.data);
-      setFaqs(f.data);
-    }).catch(() => { })
+    ])
+      .then(([c, t, f]) => {
+        setCourses(c.data);
+        setTestimonials(t.data);
+        setFaqs(f.data);
+      })
+      .catch(() => { })
       .finally(() => setLoading(false));
   }, []);
 
@@ -399,7 +398,7 @@ export default function Home() {
             const hasOverlayContent = Boolean(
               slide.title ||
               slide.highlight ||
-              (slide.primaryBtn && slide.secondaryBtn)
+              (slide.primaryBtn && slide.secondaryBtn),
             );
 
             return (
@@ -494,8 +493,8 @@ export default function Home() {
               key={slide.id}
               onClick={() => goToSlide(index)}
               className={`h-2.5 rounded-full transition-all duration-300 ${currentSlide === index
-                ? "w-8 bg-white"
-                : "w-2.5 bg-white/50 hover:bg-white/80"
+                  ? "w-8 bg-white"
+                  : "w-2.5 bg-white/50 hover:bg-white/80"
                 }`}
               aria-label={`Go to slide ${index + 1}`}
             />
@@ -554,11 +553,11 @@ export default function Home() {
         </div>
       </section> */}
       {/* ── HERO LOWER CAROUSEL ── */}
-      <section className="bg-white py-6 mt-6 relative z-10">
+      {/* <section className="bg-white py-6 mt-6 relative z-10">
         <div className="max-w-7xl mx-auto px-4">
-          {/* <h2 className="text-2xl font-bold text-gray-900 text-center mb-8">
+          <h2 className="text-2xl font-bold text-gray-900 text-center mb-8">
             Official Training Program Associations
-          </h2> */}
+          </h2>
 
           <Swiper
             modules={[Autoplay, Navigation]}
@@ -589,7 +588,7 @@ export default function Home() {
             ))}
           </Swiper>
         </div>
-      </section>
+      </section> */}
       {/* ── OUR 4 BUSINESS VERTICALS ── */}
       <section className="py-12 bg-gray-50">
         <div className="max-w-7xl mx-auto px-4">
@@ -781,7 +780,7 @@ export default function Home() {
       )}
 
       {/* ── FAQ ── */}
-      {faqs.length > 0 && (
+      {/* {faqs.length > 0 && (
         <section className="py-5 bg-white">
           <div className="max-w-3xl mx-auto px-4">
             <h2 className="text-3xl font-bold text-gray-900 text-center mb-10">
@@ -816,13 +815,12 @@ export default function Home() {
             </div>
           </div>
         </section>
-      )}
+      )} */}
       {/* ── HERO LOWER CAROUSEL ── */}
       <section className="bg-white py-6 mt-6 relative z-10">
         <div className="max-w-7xl mx-auto px-4">
-
-          <h2 className="text-2xl font-bold text-gray-900 text-center mb-8">
-           Our proud Associations 
+          <h2 className="text-2xl font-bold text-fregray-900 text-center mb-8">
+            Our proud Associations
           </h2>
 
           <Swiper
@@ -843,21 +841,16 @@ export default function Home() {
           >
             {HERO_IMAGES.map((item, index) => (
               <SwiperSlide key={index} className="flex justify-center">
-
                 <div className="w-full max-w-[180px] h-[100px] flex items-center justify-center bg-white border border-gray-100 rounded-xl shadow-sm hover:shadow-md transition-all duration-300">
-
                   <img
                     src={item.image}
                     alt={"IMG-" + index}
                     className="max-h-[70px] max-w-[140px] object-contain transition duration-300 group-hover:scale-105"
                   />
-
                 </div>
-
               </SwiperSlide>
             ))}
           </Swiper>
-
         </div>
       </section>
       {/* ── CTA BANNER ── */}

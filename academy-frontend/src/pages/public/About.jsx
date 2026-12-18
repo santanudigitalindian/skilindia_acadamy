@@ -76,7 +76,7 @@ export default function About() {
       {/* 🎥 YOUTUBE VIDEO SECTION */}
       <div>
         <h2 className="text-2xl font-bold text-gray-900 text-center mb-6">
-          Our Training Overview
+          Building Businesses for a Changing World
         </h2>
 
         <div className="relative w-full max-w-5xl mx-auto aspect-video rounded-xl overflow-hidden shadow-lg">
@@ -154,7 +154,7 @@ export default function About() {
           </div>
 
           {/* STATS */}
-          <div className="grid grid-cols-2 gap-4">
+          {/* <div className="grid grid-cols-2 gap-4">
             {[
               ["5000+", "Students Trained"],
               ["50+", "Courses"],
@@ -166,7 +166,7 @@ export default function About() {
                 <p className="text-gray-500 text-xs mt-1">{l}</p>
               </div>
             ))}
-          </div>
+          </div> */}
         </div>
 
         {/* TEAM */}

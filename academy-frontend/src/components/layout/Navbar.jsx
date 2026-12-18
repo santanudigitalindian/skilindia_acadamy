@@ -1,6 +1,7 @@
 import { useState, useRef, useEffect } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import {
+  AirplayIcon,
   Home,
   Info,
   BookOpen,
@@ -17,6 +18,12 @@ import {
 import LOGO from "../../assates/digitalindan-logo.png";
 
 const BUSINESS_SUBDOMAINS = [
+  {
+    label: "GIS & IT",
+    tagline: "GIS services, mapping, IT solutions, industries served, project enquiries.",
+    href: "https://www.digitalindian.co.in/",
+    icon: AirplayIcon,
+  },
   {
     label: "Skill Academy",
     tagline: "Skills. Opportunities. Employability.",
@@ -49,7 +56,7 @@ const LINKS = [
   // { to: "/courses", label: "Courses", icon: BookOpen },
   {
     to: "/courses",
-    label: "Our Business",
+    label: "Business",
     icon: BookOpen,
     children: BUSINESS_SUBDOMAINS,
   },
