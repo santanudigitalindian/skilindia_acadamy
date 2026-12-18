@@ -12,7 +12,10 @@ export default function Footer() {
             <img src={LOGO} alt="Logo" className="h-16 inline-block mr-2" />
           </p> */}
           <p className="text-sm leading-relaxed text-slate-400">
-            A Unit of Digital Indian Business Solutions Pvt. Ltd
+            Digital Indian Business Solutions Pvt. Ltd
+          </p>
+          <p className="text-sm leading-relaxed text-slate-400">
+            CIN: U74900WB2016PTC209620
           </p>
           <p className="font-bold text-white text-lg mb-3">
             <img
@@ -67,7 +70,7 @@ export default function Footer() {
           </p>
           <p className="text-sm text-slate-400 mb-1.5 cursor-pointer">
             <Mail className="inline-block mr-1" size={16} color="white" />
-            digitalindian.skillacademy@gmail.com
+            info@digitalindan.co.in / corporate@digitalindian.org
           </p>
           <p className="text-sm text-slate-400 cursor-pointer">
             <MapIcon className="inline-block mr-1" size={16} color="white" />
