@@ -24,6 +24,9 @@ export default function Footer() {
               className="h-16 inline-block mr-2"
             />
           </p>
+          <p className="text-sm leading-relaxed text-slate-400">
+            DigitalIndian Group is the corporate business identity associated with DigitalIndian Business Solutions Pvt. Ltd. For corporate and operating company information, visit:      <a className="text-blue-600 text-500 underline cursor-pointer" href="https://www.digitalindian.co.in">digitalindian.co.in</a>
+          </p>
         </div>
         <div>
           <p className="font-semibold text-white mb-3 text-sm">Courses</p>
@@ -79,25 +82,25 @@ export default function Footer() {
           </p>
           <div className="flex gap-3 mt-4 cursor-pointer">
             <a
-              href="https://www.facebook.com/share/18Vmv2fayS/"
+              href="https://www.facebook.com/digitalindian.org"
               className="text-xs text-slate-500 hover:text-white transition-colors"
             >
               <FaFacebook size={16} />
             </a>
             <a
-              href="#"
+              href="https://www.instagram.com/digitalindianskill?evlk=MXVjMHl4bmc4MWtxYQ=="
               className="text-xs text-slate-500 hover:text-white transition-colors"
             >
               <FaInstagram size={16} />
             </a>
             <a
-              href="#"
+              href="https://www.linkedin.com/company/digitalindian"
               className="text-xs text-slate-500 hover:text-white transition-colors"
             >
               <FaLinkedin size={16} />
             </a>
             <a
-              href="#"
+              href="https://youtube.com/@digitalindianbusinesssolut108?si=exqCmHddd27nJnMq"
               className="text-xs text-slate-500 hover:text-white transition-colors"
             >
               <FaYoutube size={16} />
