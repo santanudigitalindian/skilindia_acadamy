@@ -24,18 +24,17 @@ const CONTACT_ITEMS = [
   {
     icon: MapPin,
     label: "Location",
-    value: "Kolkata | Bhubaneswar | India",
+    value: "Kolkata | Bhubaneswar | Bengaluru | Mumbai | Guwahati | Badodara | Delhi ",
   },
   {
     icon: MapIcon,
-    label: "Office Address",
-    value:
-      "Digital Indian EN-9, Sector V, Salt Lake Kolkata, West Bengal India - 700091",
+    label: "Corporate Office",
+    value: "Digital Indian EN-9, Sector V, Salt Lake Kolkata, West Bengal India - 700091",
   },
   {
     icon: Clock,
     label: "Hours",
-    value: "Mon–Sun: 9 AM – 7 PM",
+    value: "Mon–Fri: 10 AM – 6 PM",
   },
 ];
 

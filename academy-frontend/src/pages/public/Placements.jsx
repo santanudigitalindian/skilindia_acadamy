@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { Briefcase, ArrowRight } from "lucide-react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay, Navigation } from "swiper/modules";
 import "swiper/css";
@@ -262,40 +263,66 @@ export default function Placements() {
       </div>
 
       <div className="max-w-6xl mx-auto px-4 py-16 space-y-16">
-        <div>
-          <h2 className="text-2xl font-bold text-gray-900 text-center mb-8">Our Students Are Placed In</h2>
+        <div className="rounded-2xl border border-gray-200/80 bg-white p-7 sm:p-10 shadow-sm">
+          <div className="max-w-3xl mx-auto text-center">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-blue-50 px-3.5 py-1 text-xs font-bold uppercase tracking-widest text-blue-600 mb-3">
+              <Briefcase className="h-3.5 w-3.5" />
+              Careers
+            </span>
+            <h2 className="text-3xl font-bold text-gray-900 mb-3">
+              Grow With Us.
+            </h2>
+            <p className="text-base sm:text-lg font-medium text-gray-800 mb-3">
+              We believe that people are the foundation of every successful
+              business.
+            </p>
+            <p className="text-sm sm:text-base text-gray-600 leading-relaxed mb-4">
+              We welcome individuals who are enthusiastic about learning,
+              innovation, entrepreneurship and building meaningful careers across
+              our business verticals.
+            </p>
+            <p className="text-sm font-semibold text-blue-700 mb-6">
+              Explore opportunities to learn, contribute and grow with
+              DigitalIndian Group.
+            </p>
+            <Link
+              to="/contact"
+              className="inline-flex items-center gap-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-semibold px-6 py-2.5 text-sm transition-colors"
+            >
+              Explore Careers
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
 
-          <Swiper
-            modules={[Autoplay, Navigation]}
-            spaceBetween={15}
-            slidesPerView={1}
-            loop={true}
-            // navigation={true}
-            autoplay={{
-              delay: 2500,
-              disableOnInteraction: false,
-            }}
-            breakpoints={{
-              640: { slidesPerView: 2 },
-              1024: { slidesPerView: 12 },
-            }}
-            className="academyHeroSwiper"
-          >
-            {HERO_IMAGES.map((item, index) => (
-              <SwiperSlide key={index}>
-                <div className="group justify-center overflow-hidden   shadow-sm hover:shadow-lg transition-all duration-300">
-                  <div className="relative h-45 md:h-45 overflow-hidden">
+          <div className="mt-10 pt-8 border-t border-gray-100">
+            <Swiper
+              modules={[Autoplay, Navigation]}
+              spaceBetween={16}
+              slidesPerView={2}
+              loop={true}
+              autoplay={{
+                delay: 2000,
+                disableOnInteraction: false,
+              }}
+              breakpoints={{
+                640: { slidesPerView: 4 },
+                1024: { slidesPerView: 6 },
+              }}
+              className="academyHeroSwiper"
+            >
+              {HERO_IMAGES.map((item, index) => (
+                <SwiperSlide key={index}>
+                  <div className="group h-20 px-4 py-3 flex items-center justify-center rounded-xl border border-gray-100 bg-gray-50/70 hover:bg-white hover:shadow-md transition-all duration-300">
                     <img
                       src={item.image}
-                      alt={"IMG-" + index}
-                      className="w-full h-full object-fill group-hover:scale-105 transition duration-500"
+                      alt={"Partner-" + index}
+                      className="max-h-12 w-auto object-contain group-hover:scale-105 transition duration-300"
                     />
                   </div>
-                </div>
-              </SwiperSlide>
-            ))}
-          </Swiper>
-
+                </SwiperSlide>
+              ))}
+            </Swiper>
+          </div>
         </div>
 
         <div>
@@ -390,6 +417,52 @@ export default function Placements() {
                 </div>
               </div>
             ))}
+
+            {/* Static Current Vacancies Card */}
+            <div className="bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100 hover:shadow-xl transition-all duration-300 group">
+              <div className="relative overflow-hidden bg-slate-900">
+                <img
+                  src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=1200&auto=format&fit=crop"
+                  alt="Current Vacancies"
+                  className="w-full h-52 object-cover group-hover:scale-105 transition duration-500"
+                />
+                <span className="absolute top-4 left-4 bg-blue-600 text-white text-xs font-semibold px-3 py-1 rounded-full">
+                  5 Openings
+                </span>
+              </div>
+
+              <div className="p-5">
+                <p className="text-sm text-blue-600 font-medium">
+                  Careers &amp; Hiring
+                </p>
+                <h3 className="text-xl font-bold text-gray-900 mt-1">
+                  Current Vacancies
+                </h3>
+                <p className="text-gray-600 text-sm mt-2">
+                  Current open positions across our business teams:
+                </p>
+
+                <div className="mt-3 space-y-2">
+                  {[
+                    { role: "Full-Stack Developer", count: "10 Positions" },
+                    { role: "GIS Analyst & Remote Sensing", count: "15 Positions" },
+                    { role: "Digital Marketing", count: "12 Position" },
+                  ].map((item) => (
+                    <div
+                      key={item.role}
+                      className="flex items-center justify-between rounded-lg bg-gray-50 px-0.5 py-1.5 text-sm border border-gray-100"
+                    >
+                      <span className="font-medium text-gray-800">
+                        {item.role}
+                      </span>
+                      <span className="rounded-full bg-blue-50 px-2.5 py-0.5 text-xs font-semibold text-blue-700">
+                        {item.count}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
           </div>
         </div>
         <div className="bg-blue-600 rounded-2xl p-10 text-white text-center">
